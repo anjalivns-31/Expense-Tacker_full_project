@@ -21,10 +21,10 @@ class ProfileView(APIView):
         return Response(serializer.data)
     
     def put(self,request):
-        serializer=ProfileSerializer(request.user,data=serializer.data)
+        serializer=ProfileSerializer(request.user,data=request.data,partial=True)
         if serializer.is_valid():
             serializer.save()
-            return Response({'msg':"Profile Updated"})
+            return Response({"msg": "Profile Updated","data": serializer.data})
         return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
     
 

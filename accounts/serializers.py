@@ -21,7 +21,7 @@ class RegistrationSerializer(serializers.ModelSerializer):
     
     def create(self,validated_data):
         password=validated_data.pop('password')
-        user=user(**validated_data) # object create
+        user=User(**validated_data) # object create
         user.set_password(password) # convert hash
         user.save()
         return user
