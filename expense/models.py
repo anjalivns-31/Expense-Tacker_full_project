@@ -27,7 +27,6 @@ class Expense(models.Model):
     payment_mode=models.CharField(max_length=20,choices=PAYMENT_METHODS)
     expense_date=models.DateField()
     is_deleted=models.BooleanField(default=False)
-
     def __str__(self):
         return self.description
     
@@ -48,7 +47,10 @@ class RecurringExpense(models.Model):
     next_due_date = models.DateField()
     is_active=models.BooleanField(default=True)
     def __str__(self):
-        return self.description
+        return self.description 
+    
+
+    
 
 
 

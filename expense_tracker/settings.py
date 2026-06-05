@@ -40,6 +40,11 @@ INSTALLED_APPS = [
     'rest_framework',
     'accounts',
     'expense',
+    'income',
+    'budget',
+    'reports',
+    # 'rest_framework_swagger',
+    'drf_yasg',
 ]
 AUTH_USER_MODEL = 'accounts.User'
 
